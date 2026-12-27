@@ -1,0 +1,26 @@
+Heavy on Linux, distributed filesystems, and the network between the training job and its data.
+
+Round 1 – Linux, Networking & the Storage Stack
+1. GPU utilization drops during data loading. Walk the path from the training process to disk. What do you measure at each hop?
+2. A single client reads at full speed. Add 100 clients and throughput per client tanks. Where do you start?
+3. Checkpoint writes stall while reads stay fast. How do you narrow it down to the client, the fabric, or the storage backend?
+4. Listing a directory takes 30 seconds, but reading a large file is fast. Which part of the storage system do you investigate?
+5. Throughput drops after a network change. How do you tell whether traffic is still using RDMA, and what would you compare against?
+
+Round 2 – Infrastructure as Code & Automation
+1. A hundred nodes need a storage client upgrade. Pick your canaries, define a stop condition, and explain how you’d roll back.
+2. A provisioning run succeeds, but half the nodes mount the wrong export. What checks belong between provisioning and handing over the cluster?
+3. Two teams request more storage than you can allocate. How would you design quotas, alerts, and an exception process?
+4. A new filesystem passes its benchmark. What workload would you replay before trusting it with production training jobs?
+
+Round 3 – Production Incidents & Reliability
+1. Training jobs on one rack start timing out. Other racks are fine. What do you compare before changing anything?
+2. A storage node fails and the cluster starts rebuilding. Checkpoint latency spikes. What would make you throttle the rebuild?
+3. Capacity looks healthy, but new files can’t be created. What do you check, in order?
+4. A firmware rollout cuts write throughput in half. The canary was green. What did the canary miss, and how would you change it?
+5. A training job loses its latest checkpoint. How do you find the newest usable one and prove the job can resume?
+
+Round 4 – Judgment & Architecture
+1. Design storage for a training cluster that reads large datasets all day and writes checkpoints in bursts. What would you size separately?
+2. When would you keep a dataset on the on-prem filesystem, move it to object storage, or cache it near the GPUs?
+3. You can buy more storage or change how jobs read data. What evidence would make you spend the money?
